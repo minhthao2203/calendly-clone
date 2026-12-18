@@ -1,0 +1,32 @@
+// TÁC GIẢ: THÀNH VIÊN 2 — style Pricing theo BEM
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+.pricing { padding:100px 0; background:#f8fbff; }
+.pricing__inner { @include container; }
+.pricing__heading { text-align:center; margin-bottom:45px; }
+.pricing__heading > span { color:$primary-color; font-size:11px; font-weight:800; letter-spacing:1.5px; }
+.pricing__heading h2 { margin:13px 0 8px; color:$secondary-color; font-size:clamp(32px,4vw,45px); letter-spacing:-1.5px; }
+.pricing__heading p { color:$text-muted; }
+.pricing__toggle { display:inline-flex; gap:4px; padding:5px; margin-top:17px; background:#eaf1fa; border-radius:999px; }
+.pricing__toggle button { border:0; padding:10px 15px; border-radius:999px; background:transparent; color:#475467; cursor:pointer; font-size:12px; font-weight:700; transition:$transition; }
+.pricing__toggle .pricing__toggle--active { background:white; color:$secondary-color; box-shadow:0 2px 8px #dce5f1; }
+.pricing__toggle i { margin-left:5px; color:#079b69; font-size:10px; font-style:normal; }
+.pricing__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
+.pricing__card { position:relative; display:flex; flex-direction:column; padding:30px 25px; border:1px solid $border-color; border-radius:$radius-md; background:white; }
+.pricing__card--featured { border:2px solid $primary-color; box-shadow:$shadow-card; }
+.pricing__popular { position:absolute; top:-13px; right:22px; padding:6px 12px; border-radius:30px; background:$primary-color; color:white; font-size:9px; font-weight:800; letter-spacing:1px; }
+.pricing__card h3 { margin:0; color:$secondary-color; font-size:21px; }
+.pricing__description { min-height:38px; color:$text-muted; font-size:12px; }
+.pricing__price { display:flex; align-items:baseline; gap:7px; margin:24px 0; }
+.pricing__price strong { color:$secondary-color; font-size:42px; letter-spacing:-2px; }
+.pricing__price span { color:$text-muted; font-size:11px; }
+.pricing__button { display:block; padding:12px; border:1px solid $primary-color; border-radius:30px; color:$primary-color; text-align:center; text-decoration:none; font-weight:700; font-size:13px; transition:$transition; }
+.pricing__button:hover { background:#eaf3ff; }
+.pricing__card--featured .pricing__button { background:$primary-color; color:white; }
+.pricing__card--featured .pricing__button:hover { background:$primary-dark; border-color:$primary-dark; }
+.pricing__includes { margin-top:25px; color:$secondary-color; font-weight:700; font-size:12px; }
+.pricing__card ul { display:grid; gap:13px; padding:0; list-style:none; color:#079b69; font-size:13px; }
+.pricing__card li span { color:#475467; margin-left:6px; }
+.pricing__note { margin-top:25px; text-align:center; color:#98a2b3; font-size:11px; }
+@include desktop { .pricing { padding:80px 0; } .pricing__grid { gap:16px; } .pricing__card { padding:26px 20px; } }
+@include tablet { .pricing { padding:68px 0; } .pricing__grid { grid-template-columns:1fr; max-width:500px; margin:auto; gap:25px; } }

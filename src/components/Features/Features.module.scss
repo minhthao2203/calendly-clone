@@ -1,0 +1,20 @@
+// TÁC GIẢ: THÀNH VIÊN 1 — style Features theo BEM
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+.features { padding:100px 0; }
+.features__inner { @include container; }
+.features__heading { max-width:650px; margin:0 auto 52px; text-align:center; }
+.features__eyebrow { color:$primary-color; font-size:11px; font-weight:800; letter-spacing:1.5px; }
+.features__title { margin:15px 0; color:$secondary-color; font-size:clamp(34px,4vw,48px); line-height:1.13; letter-spacing:-2px; }
+.features__title span { color:$primary-color; }
+.features__intro { color:$text-muted; line-height:1.7; }
+.features__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.features__card { padding:22px; border:1px solid $border-color; border-radius:$radius-lg; background:white; transition:$transition; }
+.features__card:hover { transform:translateY(-6px); box-shadow:$shadow-card; }
+.features__image { width:100%; height:165px; object-fit:contain; margin-bottom:18px; }
+.features__icon { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; color:$primary-color; background:#eaf3ff; font-size:23px; font-weight:700; }
+.features__card-title { margin:17px 0 8px; color:$secondary-color; font-size:19px; }
+.features__card-text { margin:0; color:$text-muted; font-size:14px; line-height:1.7; }
+@include desktop { .features { padding:80px 0; } .features__grid { gap:18px; } }
+@include tablet { .features { padding:68px 0; } .features__grid { grid-template-columns:1fr; max-width:500px; margin:auto; } }
+@include mobile { .features { padding:56px 0; } .features__card { padding:18px; } }

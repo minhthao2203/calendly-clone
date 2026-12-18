@@ -1,0 +1,27 @@
+// TÁC GIẢ: THÀNH VIÊN 1 — style Header theo BEM
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+.header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(228,234,242,.8); }
+.header__inner { @include container; min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.header__brand { display:flex; align-items:center; gap:9px; color:$secondary-color; font-size:25px; font-weight:800; letter-spacing:-1.3px; text-decoration:none; }
+.header__brand-icon { display:grid; place-items:center; width:31px; height:31px; border-radius:10px 10px 10px 3px; color:white; background:$primary-color; font-size:22px; }
+.header__nav { display:flex; align-items:center; gap:30px; }
+.header__nav > a, .header__login { color:#344054; text-decoration:none; font-size:14px; font-weight:600; white-space:nowrap; }
+.header__nav > a:hover, .header__login:hover { color:$primary-color; }
+.header__actions { display:flex; align-items:center; gap:22px; }
+.header__mobile-actions { display:none; }
+.header__button { @include button-primary; padding:12px 18px; font-size:13px; white-space:nowrap; }
+.header__toggle { display:none; border:0; padding:6px 8px; background:transparent; font-size:25px; line-height:1; color:$secondary-color; cursor:pointer; }
+@include desktop {
+  .header__inner { gap:14px; }
+  .header__nav { gap:16px; }
+  .header__actions { gap:12px; }
+  .header__button { padding:10px 14px; }
+}
+@include tablet {
+  .header__toggle { display:block; margin-left:auto; }
+  .header__nav { display:none; position:absolute; top:78px; left:0; right:0; padding:22px; background:white; border-bottom:1px solid $border-color; box-shadow:$shadow-card; flex-direction:column; align-items:flex-start; gap:18px; }
+  .header__nav--open { display:flex; }
+  .header__actions { display:none; }
+  .header__mobile-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; padding-top:14px; border-top:1px solid $border-color; }
+}

@@ -1,0 +1,17 @@
+// TÁC GIẢ: THÀNH VIÊN 1 — reset và style nền toàn trang
+@use "./variables" as *;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: $text-color;
+  background: $background-color;
+  font-family: $font-family;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+section { scroll-margin-top: 90px; }
+::selection { background: #d8e9ff; }

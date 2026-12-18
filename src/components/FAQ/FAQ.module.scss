@@ -1,0 +1,17 @@
+// TÁC GIẢ: THÀNH VIÊN 2 — style FAQ theo BEM
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+.faq { padding:95px 0; }
+.faq__inner { @include container; max-width:850px; }
+.faq__heading { text-align:center; margin-bottom:38px; }
+.faq__heading span { color:$primary-color; font-size:11px; font-weight:800; letter-spacing:1.4px; }
+.faq__heading h2 { margin:12px 0; color:$secondary-color; font-size:42px; letter-spacing:-1.5px; }
+.faq__heading p { color:$text-muted; font-size:14px; }
+.faq__list { border-top:1px solid $border-color; }
+.faq__item { border-bottom:1px solid $border-color; }
+.faq__question { display:flex; justify-content:space-between; align-items:center; width:100%; padding:22px 4px; border:0; background:transparent; color:$secondary-color; text-align:left; font-size:15px; font-weight:700; cursor:pointer; transition:$transition; }
+.faq__question:hover { color:$primary-color; }
+.faq__question span { color:$primary-color; font-size:25px; font-weight:400; }
+.faq__answer { margin:-4px 35px 22px 4px; color:$text-muted; font-size:14px; line-height:1.75; }
+@include tablet { .faq { padding:72px 0; } }
+@include mobile { .faq { padding:58px 0; } .faq__heading h2 { font-size:32px; } .faq__question { font-size:14px; padding:18px 4px; } }
